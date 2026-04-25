@@ -34,6 +34,8 @@ class Settings(BaseSettings):
     MAX_UPLOAD_MB: int = 20
 
     RATE_LIMIT_PER_MINUTE: int = 30
+    MAX_HISTORY_MESSAGES: int = 10
+    MAX_TOKENS_PER_RESPONSE: int = 1024
     ALLOWED_CORS_ORIGINS: str = "http://localhost:3000,http://localhost:3001,http://localhost:3002"
 
     EMBEDDING_PROVIDER: str = "anthropic"

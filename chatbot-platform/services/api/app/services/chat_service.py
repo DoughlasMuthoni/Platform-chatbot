@@ -82,6 +82,10 @@ class ChatService:
         settings = get_settings()
         model = bot.model_name or settings.ANTHROPIC_MODEL_MAIN
 
+        # Cap history to prevent runaway token costs on long conversations
+        if len(history) > settings.MAX_HISTORY_MESSAGES:
+            history = history[-settings.MAX_HISTORY_MESSAGES:]
+
         # Stream response
         provider = get_anthropic_provider()
         full_response = ""
@@ -91,7 +95,7 @@ class ChatService:
             async for token in provider.stream_chat(
                 messages=messages,
                 model=model,
-                max_tokens=1024,
+                max_tokens=settings.MAX_TOKENS_PER_RESPONSE,
             ):
                 full_response += token
                 event = json.dumps({"type": "token", "data": token})

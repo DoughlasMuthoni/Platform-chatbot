@@ -15,10 +15,9 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         settings = get_settings()
         path = request.url.path
 
-        if "/widget/" in path:
-            bot_key = request.query_params.get("bot_key", "")
-            client_ip = request.headers.get("X-Forwarded-For", request.client.host if request.client else "unknown")
-            bucket = f"widget:{bot_key}:{client_ip}"
+        if "/widget/" in path and request.method == "POST":
+            client_ip = request.headers.get("X-Forwarded-For", request.client.host if request.client else "unknown").split(",")[0].strip()
+            bucket = f"widget:{client_ip}"
             limit = settings.RATE_LIMIT_PER_MINUTE
         else:
             return await call_next(request)

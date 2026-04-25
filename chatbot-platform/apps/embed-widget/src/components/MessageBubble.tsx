@@ -25,15 +25,6 @@ export default function MessageBubble({ message, brandColor }: Props) {
         whiteSpace: 'pre-wrap',
       }}>
         {message.content}
-        {message.citations && message.citations.length > 0 && (
-          <div style={{ marginTop: 8, borderTop: '1px solid rgba(0,0,0,0.1)', paddingTop: 6 }}>
-            {message.citations.map((c: any, i: number) => (
-              <div key={i} style={{ fontSize: 11, color: isUser ? 'rgba(255,255,255,0.8)' : '#888', marginTop: 2 }}>
-                📄 {c.source_name}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   )

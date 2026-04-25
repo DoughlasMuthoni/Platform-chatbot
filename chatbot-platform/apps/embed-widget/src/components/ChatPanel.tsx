@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { useChatStore } from '../store/chatStore'
 import MessageList from './MessageList'
 import InputArea from './InputArea'
+import LeadCaptureForm from './LeadCaptureForm'
 import { sendMessage } from '../api/widgetApi'
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function ChatPanel({ onClose, apiBase }: Props) {
-  const { config, sessionToken, messages, addMessage, updateLastAssistantMessage, setStreaming, streaming } = useChatStore()
+  const { config, sessionToken, messages, addMessage, updateLastAssistantMessage, setStreaming, streaming, showLeadForm, setShowLeadForm } = useChatStore()
 
   const handleSend = async (text: string) => {
     if (!sessionToken || streaming) return
@@ -44,6 +44,7 @@ export default function ChatPanel({ onClose, apiBase }: Props) {
               updateLastAssistantMessage(fullContent)
             } else if (evt.type === 'metadata') {
               updateLastAssistantMessage(fullContent, evt.data.citations)
+              if (evt.data.unresolved) setShowLeadForm(true)
             }
           } catch {}
         }
@@ -72,6 +73,7 @@ export default function ChatPanel({ onClose, apiBase }: Props) {
         <button onClick={onClose} style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer', fontSize: 18 }}>✕</button>
       </div>
       <MessageList />
+      {showLeadForm && <LeadCaptureForm apiBase={apiBase} />}
       <InputArea onSend={handleSend} disabled={streaming} />
     </div>
   )

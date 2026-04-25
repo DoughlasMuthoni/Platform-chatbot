@@ -22,11 +22,13 @@ interface ChatState {
   sessionId: string | null
   config: WidgetConfig | null
   streaming: boolean
+  showLeadForm: boolean
   addMessage: (msg: Message) => void
   updateLastAssistantMessage: (content: string, citations?: any[]) => void
   setSessionToken: (token: string) => void
   setConfig: (config: WidgetConfig) => void
   setStreaming: (v: boolean) => void
+  setShowLeadForm: (v: boolean) => void
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
@@ -35,6 +37,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
   sessionId: null,
   config: null,
   streaming: false,
+  showLeadForm: false,
   addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
   updateLastAssistantMessage: (content, citations) =>
     set((s) => {
@@ -48,4 +51,5 @@ export const useChatStore = create<ChatState>((set, get) => ({
   setSessionToken: (token) => set({ sessionToken: token }),
   setConfig: (config) => set({ config }),
   setStreaming: (v) => set({ streaming: v }),
+  setShowLeadForm: (v) => set({ showLeadForm: v }),
 }))
