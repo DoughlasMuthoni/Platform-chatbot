@@ -111,4 +111,5 @@ async def capture_lead(body: LeadCreateRequest, db: AsyncSession = Depends(get_d
         page_url=body.page_url,
     )
     db.add(lead)
+    await db.commit()
     return {"id": lead.id, "status": "created"}

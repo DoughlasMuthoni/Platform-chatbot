@@ -81,10 +81,7 @@ class PromptBuilder:
     def format_context_block(chunks: list[RetrievedChunk]) -> str:
         parts = []
         for i, chunk in enumerate(chunks, start=1):
-            source_ref = chunk.source_name
-            if chunk.source_url:
-                source_ref += f" ({chunk.source_url})"
-            parts.append(f"[{i}] Source: {source_ref}\n{chunk.content}")
+            parts.append(f"[{i}]\n{chunk.content}")
         return "\n\n---\n\n".join(parts)
 
     @staticmethod

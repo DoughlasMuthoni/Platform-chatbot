@@ -10,6 +10,7 @@ interface Source {
   status: string
   chunk_count: number
   bot_id: string
+  error_message: string | null
   created_at: string
 }
 
@@ -67,7 +68,7 @@ export default function SourcesPage() {
         workspace_id: workspaceId,
         bot_id: botIdForSource,
         name: textForm.name || 'FAQ',
-        pairs: faqForm.filter((p) => p.question.trim() && p.answer.trim()),
+        faqs: faqForm.filter((p) => p.question.trim() && p.answer.trim()),
       }),
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['sources'] }); closeModal() },
     onError: () => setFormError('Failed to add FAQ source.'),
@@ -157,6 +158,11 @@ export default function SourcesPage() {
                     <span className={`badge bg-${STATUS_COLORS[s.status] ?? 'secondary'}`}>
                       {s.status}
                     </span>
+                    {s.status === 'failed' && s.error_message && (
+                      <div className="small text-danger mt-1" style={{ maxWidth: 220 }}>
+                        {s.error_message}
+                      </div>
+                    )}
                   </td>
                   <td>{s.chunk_count}</td>
                   <td className="small text-muted">{new Date(s.created_at).toLocaleDateString()}</td>

@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.logging import get_logger
 from app.ingestion.chunker import ChunkingService
 from app.ingestion.processors.processor_factory import get_processor
+from app.utils.file_storage import get_upload_path
 from app.models import EmbeddingMetadata
 from app.providers.provider_factory import get_embedding_provider
 from app.repositories.source_repository import SourceRepository
@@ -35,9 +36,10 @@ class IngestionService:
 
         try:
             processor = get_processor(source.source_type)
+            resolved_path = str(get_upload_path(source.file_path)) if source.file_path else None
             documents = await processor.process(
                 source.metadata_json or {},
-                file_path=source.file_path,
+                file_path=resolved_path,
             )
 
             embedding_provider = get_embedding_provider()

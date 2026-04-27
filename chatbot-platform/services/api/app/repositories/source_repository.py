@@ -44,6 +44,8 @@ class SourceRepository:
         values: dict = {"status": status, **extra}
         if status == "indexed":
             values["indexed_at"] = datetime.now(timezone.utc)
+        if status in ("indexing", "pending"):
+            values["error_message"] = None
         await db.execute(
             update(KnowledgeSource).where(KnowledgeSource.id == source_id).values(**values)
         )
@@ -99,7 +101,7 @@ class SourceRepository:
 
     @staticmethod
     async def save_chunk(db: AsyncSession, chunk_data: dict) -> DocumentChunk:
-        chunk = DocumentChunk(id=generate_uuid(), **chunk_data)
+        chunk = DocumentChunk(**chunk_data)
         db.add(chunk)
         await db.flush()
         return chunk

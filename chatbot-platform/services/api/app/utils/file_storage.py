@@ -49,7 +49,7 @@ async def save_upload(file: UploadFile, workspace_id: str) -> str:
 
 def get_upload_path(relative_path: str) -> Path:
     settings = get_settings()
-    return Path(settings.UPLOAD_DIR) / relative_path
+    return (Path(settings.UPLOAD_DIR) / relative_path).resolve()
 
 
 def _uuid() -> str:

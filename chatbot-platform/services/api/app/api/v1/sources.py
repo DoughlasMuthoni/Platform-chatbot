@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_active_user
@@ -68,11 +68,11 @@ async def create_faq_source(
 
 @router.post("/upload", response_model=KnowledgeSourceResponse, status_code=201)
 async def upload_source(
-    workspace_id: str,
-    bot_id: str,
-    name: str,
-    file: UploadFile,
     background_tasks: BackgroundTasks,
+    workspace_id: str = Form(...),
+    bot_id: str = Form(...),
+    name: str = Form(...),
+    file: UploadFile = File(...),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_active_user),
 ):

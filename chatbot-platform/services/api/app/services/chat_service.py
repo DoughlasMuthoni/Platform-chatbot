@@ -1,4 +1,5 @@
 import json
+import re
 import time
 from collections.abc import AsyncIterator
 from dataclasses import asdict, dataclass
@@ -96,6 +97,7 @@ class ChatService:
                 messages=messages,
                 model=model,
                 max_tokens=settings.MAX_TOKENS_PER_RESPONSE,
+                system=system_prompt,
             ):
                 full_response += token
                 event = json.dumps({"type": "token", "data": token})
@@ -109,6 +111,23 @@ class ChatService:
         latency_ms = int((time.monotonic() - start_time) * 1000)
         usage = provider.get_last_usage()
 
+        # Strip source citation lines Claude appends (e.g. "📄 filename.pdf")
+        _CITATION_RE = re.compile(r"\n?\s*\U0001F4C4[^\n]*", re.UNICODE)
+        cleaned = _CITATION_RE.sub("", full_response).rstrip()
+        citation_was_stripped = cleaned != full_response
+        full_response = cleaned
+
+        # Detect and strip lead-collection signal (everything from marker onwards)
+        LEAD_MARKER = "[REQUEST_CONTACT]"
+        show_lead_form = LEAD_MARKER in full_response
+        if show_lead_form:
+            full_response = full_response[:full_response.index(LEAD_MARKER)].rstrip()
+
+        # Send corrected content to client if anything was stripped from the stream
+        if citation_was_stripped or show_lead_form:
+            correct_event = json.dumps({"type": "correct", "data": full_response})
+            yield f"data: {correct_event}\n\n"
+
         # Build citations
         citations = [
             Citation(
@@ -121,7 +140,7 @@ class ChatService:
             for c in retrieval_result.chunks
         ]
 
-        # Store assistant message
+        # Store assistant message (marker already stripped from full_response)
         await ConversationRepository.add_message(
             db,
             conversation_id=conv.id,
@@ -175,6 +194,7 @@ class ChatService:
                 "citations": [asdict(c) for c in citations],
                 "was_grounded": not retrieval_result.was_empty,
                 "unresolved": retrieval_result.was_empty,
+                "show_lead_form": show_lead_form,
             },
         }
         yield f"data: {json.dumps(metadata)}\n\n"

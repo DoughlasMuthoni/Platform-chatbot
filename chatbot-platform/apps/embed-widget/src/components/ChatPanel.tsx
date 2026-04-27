@@ -29,6 +29,9 @@ export default function ChatPanel({ onClose, apiBase }: Props) {
       let buffer = ''
       let fullContent = ''
 
+      const cleanForDisplay = (text: string) =>
+        text.split('[REQUEST_CONTACT]')[0].replace(/\n?📄[^\n]*/g, '').trimEnd()
+
       while (true) {
         const { done, value } = await reader.read()
         if (done) break
@@ -41,10 +44,13 @@ export default function ChatPanel({ onClose, apiBase }: Props) {
             const evt = JSON.parse(line.slice(6))
             if (evt.type === 'token') {
               fullContent += evt.data
+              updateLastAssistantMessage(cleanForDisplay(fullContent))
+            } else if (evt.type === 'correct') {
+              fullContent = evt.data
               updateLastAssistantMessage(fullContent)
             } else if (evt.type === 'metadata') {
-              updateLastAssistantMessage(fullContent, evt.data.citations)
-              if (evt.data.unresolved) setShowLeadForm(true)
+              updateLastAssistantMessage(cleanForDisplay(fullContent), evt.data.citations)
+              if (evt.data.unresolved || evt.data.show_lead_form) setShowLeadForm(true)
             }
           } catch {}
         }

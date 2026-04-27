@@ -28,14 +28,14 @@ class AnthropicProvider:
         messages: list[dict],
         model: str,
         max_tokens: int = 1024,
+        system: str | None = None,
     ) -> AsyncIterator[str]:
         self._usage = None
+        kwargs: dict = dict(model=model, max_tokens=max_tokens, messages=messages)
+        if system:
+            kwargs["system"] = system
         try:
-            with self._client.messages.stream(
-                model=model,
-                max_tokens=max_tokens,
-                messages=messages,
-            ) as stream:
+            with self._client.messages.stream(**kwargs) as stream:
                 for text in stream.text_stream:
                     yield text
                 final = stream.get_final_message()
