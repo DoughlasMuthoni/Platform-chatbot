@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 interface Workspace {
   id: string
@@ -29,11 +29,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
     }),
     {
       name: 'chatbot-workspace',
-      storage: {
-        getItem: (k) => sessionStorage.getItem(k),
-        setItem: (k, v) => sessionStorage.setItem(k, v),
-        removeItem: (k) => sessionStorage.removeItem(k),
-      },
+      storage: createJSONStorage(() => sessionStorage),
     }
   )
 )

@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from datetime import datetime
 
 from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, Text
@@ -20,9 +22,9 @@ class IngestionJob(Base, TimestampMixin):
         nullable=False,
         default="queued",
     )
-    started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
-    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    started_at: Mapped[Optional[datetime ]] = mapped_column(DateTime, nullable=True)
+    completed_at: Mapped[Optional[datetime ]] = mapped_column(DateTime, nullable=True)
+    error_message: Mapped[Optional[str ]] = mapped_column(Text, nullable=True)
     documents_processed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     chunks_created: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
 

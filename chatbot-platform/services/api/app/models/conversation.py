@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from datetime import datetime
 
 from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String
@@ -13,8 +15,8 @@ class Conversation(Base, TimestampMixin, SoftDeleteMixin):
     bot_id: Mapped[str] = mapped_column(String(36), ForeignKey("bots.id"), nullable=False, index=True)
     workspace_id: Mapped[str] = mapped_column(String(36), ForeignKey("workspaces.id"), nullable=False, index=True)
     session_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
-    visitor_ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
-    visitor_domain: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    visitor_ip: Mapped[Optional[str ]] = mapped_column(String(45), nullable=True)
+    visitor_domain: Mapped[Optional[str ]] = mapped_column(String(255), nullable=True)
     status: Mapped[str] = mapped_column(
         Enum("active", "resolved", "lead", "unresolved", name="conversation_status"),
         nullable=False,
@@ -22,7 +24,7 @@ class Conversation(Base, TimestampMixin, SoftDeleteMixin):
     )
     message_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     started_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
-    last_message_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_message_at: Mapped[Optional[datetime ]] = mapped_column(DateTime, nullable=True)
 
     bot: Mapped["Bot"] = relationship(back_populates="conversations")  # noqa: F821
     workspace: Mapped["Workspace"] = relationship(back_populates="conversations")  # noqa: F821

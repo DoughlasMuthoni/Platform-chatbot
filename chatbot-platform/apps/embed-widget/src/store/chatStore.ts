@@ -5,6 +5,7 @@ interface Message {
   role: 'user' | 'assistant'
   content: string
   citations?: any[]
+  timestamp: number
 }
 
 interface WidgetConfig {
@@ -23,7 +24,7 @@ interface ChatState {
   config: WidgetConfig | null
   streaming: boolean
   showLeadForm: boolean
-  addMessage: (msg: Message) => void
+  addMessage: (msg: Omit<Message, 'timestamp'> & { timestamp?: number }) => void
   updateLastAssistantMessage: (content: string, citations?: any[]) => void
   setSessionToken: (token: string) => void
   setConfig: (config: WidgetConfig) => void
@@ -31,14 +32,17 @@ interface ChatState {
   setShowLeadForm: (v: boolean) => void
 }
 
-export const useChatStore = create<ChatState>((set, get) => ({
+export const useChatStore = create<ChatState>((set) => ({
   messages: [],
   sessionToken: null,
   sessionId: null,
   config: null,
   streaming: false,
   showLeadForm: false,
-  addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
+  addMessage: (msg) =>
+    set((s) => ({
+      messages: [...s.messages, { timestamp: Date.now(), ...msg }],
+    })),
   updateLastAssistantMessage: (content, citations) =>
     set((s) => {
       const msgs = [...s.messages]

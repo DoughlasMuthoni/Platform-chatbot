@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.exceptions import AuthenticationError
-from app.models import Lead
+from app.models import Conversation, Lead
 from app.repositories.bot_repository import BotRepository
 from app.schemas.chat import (
     ChatRequest,
@@ -100,10 +101,20 @@ async def capture_lead(body: LeadCreateRequest, db: AsyncSession = Depends(get_d
     except AuthenticationError as e:
         raise HTTPException(status_code=401, detail=str(e))
 
+    # Look up conversation for this session so the lead links back to it
+    conv_result = await db.execute(
+        select(Conversation.id)
+        .where(Conversation.session_id == session.session_id)
+        .order_by(Conversation.started_at.desc())
+        .limit(1)
+    )
+    conversation_id = conv_result.scalar_one_or_none()
+
     lead = Lead(
         id=generate_uuid(),
         workspace_id=session.workspace_id,
         bot_id=session.bot_id,
+        conversation_id=conversation_id,
         name=body.name,
         email=body.email,
         phone=body.phone,

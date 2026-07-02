@@ -36,7 +36,7 @@ export default function ChatWidget({ botPublicKey, apiBase = '' }: Props) {
   return (
     <div style={{ position: 'fixed', bottom: 20, [config.position === 'bottom-left' ? 'left' : 'right']: 20, zIndex: 999999 }}>
       {open && <ChatPanel onClose={() => setOpen(false)} apiBase={apiBase} />}
-      <LauncherBubble onClick={() => setOpen(!open)} isOpen={open} color={config.brand_color} position={config.position} />
+      <LauncherBubble onClick={() => setOpen(!open)} isOpen={open} color={config.brand_color} botName={config.name} position={config.position} theme={config.theme} />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -49,7 +50,7 @@ async def get_conversation(
                 latency_ms=m.latency_ms,
                 created_at=m.created_at.isoformat(),
             )
-            for m in (conv.messages or [])
+            for m in sorted(conv.messages or [], key=lambda m: m.created_at)
         ],
     )
 

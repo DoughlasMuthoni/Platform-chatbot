@@ -5,12 +5,11 @@ from app.ingestion.processors.upload_processor import UploadProcessor
 
 
 def get_processor(source_type: str) -> BaseProcessor:
-    match source_type:
-        case "text":
-            return TextProcessor()
-        case "faq":
-            return FaqProcessor()
-        case "upload":
-            return UploadProcessor()
-        case _:
-            raise ValueError(f"No processor for source type: {source_type}")
+    if source_type == "text":
+        return TextProcessor()
+    elif source_type == "faq":
+        return FaqProcessor()
+    elif source_type == "upload":
+        return UploadProcessor()
+    else:
+        raise ValueError(f"No processor for source type: {source_type}")

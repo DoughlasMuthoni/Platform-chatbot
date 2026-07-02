@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String
@@ -20,7 +22,7 @@ class User(Base, TimestampMixin, SoftDeleteMixin):
         default="editor",
     )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    last_login_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_login_at: Mapped[Optional[datetime ]] = mapped_column(DateTime, nullable=True)
 
     organization: Mapped["Organization"] = relationship(back_populates="users")  # noqa: F821
     api_keys: Mapped[list["ApiKey"]] = relationship(back_populates="user")  # noqa: F821

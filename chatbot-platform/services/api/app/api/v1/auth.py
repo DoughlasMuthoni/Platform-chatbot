@@ -1,3 +1,4 @@
+from __future__ import annotations
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 

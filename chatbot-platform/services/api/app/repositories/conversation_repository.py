@@ -1,6 +1,7 @@
+from __future__ import annotations
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Conversation, ConversationMessage
@@ -49,7 +50,9 @@ class ConversationRepository:
             q = q.where(Conversation.bot_id == bot_id)
         if status:
             q = q.where(Conversation.status == status)
-        q = q.order_by(Conversation.last_message_at.desc()).offset(skip).limit(limit)
+        q = q.order_by(
+            func.coalesce(Conversation.last_message_at, Conversation.started_at).desc()
+        ).offset(skip).limit(limit)
         result = await db.execute(q)
         return list(result.scalars().all())
 

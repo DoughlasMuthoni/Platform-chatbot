@@ -1,3 +1,4 @@
+from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -117,7 +118,7 @@ class DomainRepository:
 
         origin_host = origin.lower().split("//")[-1].split("/")[0].split(":")[0]
         for d in domains:
-            pattern = d.domain.lower().lstrip("*.")
+            pattern = d.domain.lower().lstrip("*.").split(":")[0]
             if origin_host == pattern or origin_host.endswith("." + pattern):
                 return True
         return False

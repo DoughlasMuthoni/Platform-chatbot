@@ -1,0 +1,11 @@
+# .htaccess — Option B: cPanel Python App (Passenger)
+# cPanel's "Setup Python App" auto-generates most of this.
+# Place this in the application root (same directory as passenger_wsgi.py).
+#
+# After creating the Python App in cPanel, cPanel injects the Passenger
+# directives automatically. You normally do NOT need to edit this file.
+
+PassengerEnabled On
+PassengerAppRoot /home/YOUR_CPANEL_USER/chatbot_platform
+PassengerBaseURI /
+PassengerPython /home/YOUR_CPANEL_USER/virtualenv/chatbot_platform/3.11/bin/python3.11

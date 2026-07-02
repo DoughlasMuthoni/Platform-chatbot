@@ -11,6 +11,7 @@ export default function LeadCaptureForm({ apiBase }: Props) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [message, setMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
 
@@ -23,7 +24,7 @@ export default function LeadCaptureForm({ apiBase }: Props) {
         name: name.trim(),
         email: email.trim(),
         phone: phone.trim(),
-        message: '',
+        message: message.trim(),
         page_url: window.location.href,
       }, apiBase)
       setSubmitted(true)
@@ -87,6 +88,13 @@ export default function LeadCaptureForm({ apiBase }: Props) {
       <input style={style.input} type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" required />
       <label style={style.label}>Phone (optional)</label>
       <input style={style.input} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+1 555 000 0000" />
+      <label style={style.label}>Message (optional)</label>
+      <textarea
+        style={{ ...style.input, resize: 'none', minHeight: 60 }}
+        value={message}
+        onChange={e => setMessage(e.target.value)}
+        placeholder="Is there anything else to add?"
+      />
       <div style={{ display: 'flex', gap: 8 }}>
         <button
           type="button"

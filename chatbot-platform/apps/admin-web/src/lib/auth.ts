@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import axios from 'axios'
 
 interface User {
@@ -35,6 +35,6 @@ export const useAuthStore = create<AuthState>()(
         set({ user: null, accessToken: null })
       },
     }),
-    { name: 'chatbot-auth', storage: { getItem: (k) => sessionStorage.getItem(k), setItem: (k, v) => sessionStorage.setItem(k, v), removeItem: (k) => sessionStorage.removeItem(k) } }
+    { name: 'chatbot-auth', storage: createJSONStorage(() => sessionStorage) }
   )
 )

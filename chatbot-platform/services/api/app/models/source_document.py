@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from sqlalchemy import Enum, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -15,8 +17,8 @@ class SourceDocument(Base, TimestampMixin):
     normalized_content: Mapped[str] = mapped_column(Text(length=4294967295), nullable=False)
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     doc_type: Mapped[str] = mapped_column(String(50), nullable=False, default="text")
-    source_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
-    page_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    source_url: Mapped[Optional[str ]] = mapped_column(String(2048), nullable=True)
+    page_number: Mapped[Optional[int ]] = mapped_column(Integer, nullable=True)
     processing_status: Mapped[str] = mapped_column(
         Enum("pending", "processed", "failed", name="doc_processing_status"),
         nullable=False,

@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from sqlalchemy import Boolean, Enum, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -14,11 +16,11 @@ class Bot(Base, TimestampMixin, SoftDeleteMixin):
     public_key: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
     brand_color: Mapped[str] = mapped_column(String(7), nullable=False, default="#6366f1")
     welcome_message: Mapped[str] = mapped_column(Text, nullable=False, default="Hi! How can I help you?")
-    fallback_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    fallback_phone: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    fallback_whatsapp: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    model_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    system_prompt_override: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fallback_email: Mapped[Optional[str ]] = mapped_column(String(255), nullable=True)
+    fallback_phone: Mapped[Optional[str ]] = mapped_column(String(50), nullable=True)
+    fallback_whatsapp: Mapped[Optional[str ]] = mapped_column(String(50), nullable=True)
+    model_name: Mapped[Optional[str ]] = mapped_column(String(100), nullable=True)
+    system_prompt_override: Mapped[Optional[str ]] = mapped_column(Text, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     position: Mapped[str] = mapped_column(
         Enum("bottom-right", "bottom-left", name="bot_position"),

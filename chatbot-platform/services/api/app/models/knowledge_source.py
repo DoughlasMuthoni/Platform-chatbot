@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from datetime import datetime
 
 from sqlalchemy import DateTime, Enum, ForeignKey, Integer, JSON, String, Text
@@ -22,15 +24,15 @@ class KnowledgeSource(Base, TimestampMixin, SoftDeleteMixin):
         nullable=False,
         default="pending",
     )
-    content_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
-    file_path: Mapped[str | None] = mapped_column(String(1024), nullable=True)
-    file_mime_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    file_size_bytes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    content_url: Mapped[Optional[str ]] = mapped_column(String(2048), nullable=True)
+    file_path: Mapped[Optional[str ]] = mapped_column(String(1024), nullable=True)
+    file_mime_type: Mapped[Optional[str ]] = mapped_column(String(100), nullable=True)
+    file_size_bytes: Mapped[Optional[int ]] = mapped_column(Integer, nullable=True)
     language: Mapped[str] = mapped_column(String(10), nullable=False, default="en")
-    metadata_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
-    indexed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    metadata_json: Mapped[Optional[dict ]] = mapped_column(JSON, nullable=True)
+    indexed_at: Mapped[Optional[datetime ]] = mapped_column(DateTime, nullable=True)
     chunk_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
-    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error_message: Mapped[Optional[str ]] = mapped_column(Text, nullable=True)
 
     workspace: Mapped["Workspace"] = relationship(back_populates="knowledge_sources")  # noqa: F821
     bot: Mapped["Bot"] = relationship(back_populates="knowledge_sources")  # noqa: F821

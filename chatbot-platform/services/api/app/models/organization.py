@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Optional
 from sqlalchemy import JSON, Boolean, Enum, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -13,7 +15,7 @@ class Organization(Base, TimestampMixin, SoftDeleteMixin):
     plan: Mapped[str] = mapped_column(
         Enum("free", "pro", "enterprise", name="org_plan"), nullable=False, default="free"
     )
-    settings: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    settings: Mapped[Optional[dict ]] = mapped_column(JSON, nullable=True)
 
     workspaces: Mapped[list["Workspace"]] = relationship(back_populates="organization")  # noqa: F821
     users: Mapped[list["User"]] = relationship(back_populates="organization")  # noqa: F821

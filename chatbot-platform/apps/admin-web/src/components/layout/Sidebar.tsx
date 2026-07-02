@@ -1,29 +1,43 @@
 import { NavLink } from 'react-router-dom'
+import {
+  LayoutDashboard, Bot, BookOpen, MessageSquare,
+  Users, BarChart3, Bot as BotIcon,
+} from 'lucide-react'
 
-const navItems = [
-  { to: '/dashboard', label: 'Dashboard', icon: '📊' },
-  { to: '/bots', label: 'Bots', icon: '🤖' },
-  { to: '/sources', label: 'Knowledge', icon: '📚' },
-  { to: '/conversations', label: 'Conversations', icon: '💬' },
-  { to: '/leads', label: 'Leads', icon: '📋' },
-  { to: '/analytics', label: 'Analytics', icon: '📈' },
+const NAV = [
+  { to: '/dashboard',     label: 'Dashboard',     icon: LayoutDashboard },
+  { to: '/bots',          label: 'Bots',           icon: Bot },
+  { to: '/sources',       label: 'Knowledge',      icon: BookOpen },
+  { to: '/conversations', label: 'Conversations',  icon: MessageSquare },
+  { to: '/leads',         label: 'Leads',          icon: Users },
+  { to: '/analytics',     label: 'Analytics',      icon: BarChart3 },
 ]
 
 export default function Sidebar() {
   return (
-    <nav className="d-flex flex-column bg-dark text-white p-3" style={{ width: 220, minHeight: '100vh' }}>
-      <div className="mb-4 fw-bold fs-5">Chatbot Platform</div>
-      {navItems.map((item) => (
-        <NavLink
-          key={item.to}
-          to={item.to}
-          className={({ isActive }) =>
-            `nav-link text-white py-2 px-2 rounded mb-1 ${isActive ? 'bg-primary' : ''}`
-          }
-        >
-          {item.icon} {item.label}
-        </NavLink>
-      ))}
+    <nav className="admin-sidebar">
+      <div className="sidebar-logo">
+        <div className="sidebar-logo-icon">
+          <BotIcon size={16} color="#fff" />
+        </div>
+        BotPlatform
+      </div>
+
+      <div className="sidebar-nav">
+        <div className="sidebar-section-label">Menu</div>
+        {NAV.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `sidebar-nav-item${isActive ? ' active' : ''}`
+            }
+          >
+            <Icon size={16} className="sidebar-nav-icon" />
+            {label}
+          </NavLink>
+        ))}
+      </div>
     </nav>
   )
 }
